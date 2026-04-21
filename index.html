@@ -1,0 +1,986 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daily Bread — Christian Devotional 2027</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cinzel:wght@400;600;700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --crimson:     #7B1E1E;
+    --crimson-dk:  #5A1212;
+    --gold:        #C9943C;
+    --gold-lt:     #E8C47A;
+    --parchment:   #F9F3E8;
+    --parchment-dk:#EDE4CF;
+    --ink:         #1E1610;
+    --ink-soft:    #3D2B1F;
+    --cream:       #FFFDF7;
+    --shadow:      rgba(30,22,16,0.18);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'EB Garamond', serif;
+    background: var(--parchment);
+    color: var(--ink);
+    min-height: 100vh;
+    background-image:
+      radial-gradient(ellipse at 80% 10%, rgba(201,148,60,0.07) 0%, transparent 60%),
+      radial-gradient(ellipse at 20% 90%, rgba(123,30,30,0.06) 0%, transparent 60%);
+  }
+
+  /* ── HEADER ── */
+  header {
+    background: var(--crimson-dk);
+    background-image: linear-gradient(135deg, var(--crimson-dk) 0%, #8B2020 50%, var(--crimson-dk) 100%);
+    color: var(--gold-lt);
+    padding: 0;
+    box-shadow: 0 4px 24px var(--shadow);
+    position: relative;
+    overflow: hidden;
+  }
+  header::before {
+    content: '';
+    position: absolute; inset: 0;
+    background-image: repeating-linear-gradient(
+      0deg, transparent, transparent 28px,
+      rgba(201,148,60,0.07) 28px, rgba(201,148,60,0.07) 29px
+    );
+    pointer-events: none;
+  }
+  .header-inner {
+    max-width: 1300px; margin: 0 auto;
+    padding: 28px 32px 22px;
+    display: flex; align-items: center; gap: 20px;
+  }
+  .header-cross {
+    font-size: 2.8rem; color: var(--gold); opacity: .85;
+    text-shadow: 0 0 20px rgba(201,148,60,0.5);
+    animation: pulse-glow 3s ease-in-out infinite;
+  }
+  @keyframes pulse-glow {
+    0%,100%{ text-shadow:0 0 20px rgba(201,148,60,0.4); }
+    50%    { text-shadow:0 0 36px rgba(201,148,60,0.8); }
+  }
+  .header-text h1 {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: clamp(1.4rem, 3vw, 2.2rem);
+    font-weight: 700; letter-spacing: 0.08em;
+    color: var(--gold-lt);
+    line-height: 1.1;
+  }
+  .header-text p {
+    font-family: 'Cinzel', serif;
+    font-size: .82rem; letter-spacing: 0.25em;
+    color: rgba(232,196,122,0.7); margin-top: 4px;
+    text-transform: uppercase;
+  }
+  .header-verse {
+    margin-left: auto;
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic; font-size: 1rem;
+    color: rgba(232,196,122,0.75);
+    text-align: right; max-width: 280px; line-height: 1.5;
+  }
+
+  /* ── LAYOUT ── */
+  .page-wrap {
+    max-width: 1300px; margin: 0 auto;
+    padding: 32px 20px;
+    display: grid;
+    grid-template-columns: 1fr 320px;
+    gap: 28px;
+    align-items: start;
+  }
+
+  /* ── TODAY'S DEVOTIONAL ── */
+  .devotional-card {
+    background: var(--cream);
+    border-radius: 4px;
+    box-shadow: 0 2px 20px var(--shadow), 0 0 0 1px rgba(201,148,60,0.15);
+    overflow: hidden;
+    position: relative;
+  }
+  .devotional-banner {
+    background: linear-gradient(135deg, var(--crimson) 0%, var(--crimson-dk) 100%);
+    padding: 28px 36px 24px;
+    position: relative;
+    overflow: hidden;
+  }
+  .devotional-banner::after {
+    content: '✦'; position: absolute; right: 28px; bottom: -10px;
+    font-size: 6rem; color: rgba(255,255,255,0.04); pointer-events:none;
+  }
+  .dev-date-tag {
+    font-family: 'Cinzel', serif;
+    font-size: .72rem; letter-spacing: .3em;
+    color: var(--gold-lt); text-transform: uppercase;
+    margin-bottom: 10px; opacity:.85;
+  }
+  .dev-title {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: clamp(1.4rem, 2.5vw, 2.1rem);
+    font-weight: 700; color: #fff; line-height: 1.2;
+    margin-bottom: 14px;
+  }
+  .dev-scripture-ref {
+    display: inline-block;
+    font-family: 'Cinzel', serif;
+    font-size: .78rem; letter-spacing: .2em;
+    background: rgba(201,148,60,0.25);
+    border: 1px solid rgba(201,148,60,0.4);
+    color: var(--gold-lt);
+    padding: 4px 14px; border-radius: 2px;
+    text-transform: uppercase;
+  }
+  .dev-body { padding: 32px 36px; }
+  .dev-verse-block {
+    border-left: 3px solid var(--gold);
+    padding: 14px 20px;
+    background: rgba(201,148,60,0.06);
+    margin-bottom: 26px; border-radius: 0 4px 4px 0;
+  }
+  .dev-verse-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic; font-size: 1.25rem;
+    color: var(--crimson-dk); line-height: 1.6;
+  }
+  .dev-verse-cite {
+    font-family: 'Cinzel', serif; font-size: .7rem;
+    letter-spacing: .15em; color: var(--gold);
+    margin-top: 6px; text-transform: uppercase;
+  }
+  .dev-section-label {
+    font-family: 'Cinzel', serif; font-size: .68rem;
+    letter-spacing: .3em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 8px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .dev-section-label::after {
+    content:''; flex:1; height:1px; background:rgba(201,148,60,0.3);
+  }
+  .dev-reflection p {
+    font-size: 1.1rem; line-height: 1.85;
+    color: var(--ink-soft); margin-bottom: 16px;
+  }
+  .dev-prayer-block {
+    background: linear-gradient(135deg, rgba(123,30,30,0.04), rgba(201,148,60,0.04));
+    border: 1px solid rgba(201,148,60,0.2);
+    border-radius: 4px; padding: 20px 24px; margin-top: 24px;
+  }
+  .dev-prayer-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic; font-size: 1.1rem; line-height: 1.7;
+    color: var(--ink-soft);
+  }
+  .dev-key-thought {
+    margin-top: 24px; padding: 16px 24px;
+    border-top: 1px solid rgba(201,148,60,0.2);
+    display: flex; align-items: flex-start; gap: 12px;
+  }
+  .key-icon { font-size: 1.4rem; color: var(--gold); flex-shrink:0; }
+  .key-text {
+    font-family: 'Cinzel', serif; font-size: .85rem;
+    line-height: 1.5; color: var(--crimson-dk); font-weight:600;
+  }
+  .dev-nav {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 16px 36px 24px;
+    border-top: 1px solid var(--parchment-dk);
+  }
+  .nav-btn {
+    font-family: 'Cinzel', serif; font-size: .78rem;
+    letter-spacing: .15em; text-transform: uppercase;
+    background: none; border: 1px solid var(--gold);
+    color: var(--crimson); padding: 8px 20px; border-radius: 2px;
+    cursor: pointer; transition: all .25s;
+  }
+  .nav-btn:hover {
+    background: var(--crimson); color: var(--gold-lt);
+    border-color: var(--crimson);
+  }
+  .nav-day-count {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: .9rem; color: rgba(30,22,16,0.4); font-style: italic;
+  }
+
+  /* ── MONTHLY THEME BADGE ── */
+  .month-theme {
+    display: flex; align-items: center; gap: 10px;
+    padding: 12px 36px;
+    background: var(--parchment-dk);
+    border-bottom: 1px solid rgba(201,148,60,0.2);
+  }
+  .month-theme-label {
+    font-family: 'Cinzel', serif; font-size: .7rem;
+    letter-spacing: .25em; text-transform: uppercase; color: var(--gold);
+  }
+  .month-theme-text {
+    font-family: 'EB Garamond', serif; font-size: .95rem;
+    font-style: italic; color: var(--ink-soft);
+  }
+
+  /* ── SIDEBAR CALENDAR ── */
+  .sidebar { display: flex; flex-direction: column; gap: 16px; }
+
+  .today-widget {
+    background: var(--crimson-dk);
+    background-image: linear-gradient(135deg, var(--crimson-dk), #7B1E1E);
+    border-radius: 4px; padding: 20px 22px;
+    color: var(--gold-lt); text-align: center;
+    box-shadow: 0 4px 20px rgba(91,18,18,0.4);
+  }
+  .today-widget .tw-label {
+    font-family: 'Cinzel', serif; font-size: .65rem;
+    letter-spacing: .3em; text-transform: uppercase; opacity: .7;
+  }
+  .today-widget .tw-date {
+    font-family: 'Cinzel Decorative', serif; font-size: 2.6rem;
+    font-weight: 700; line-height: 1; margin: 4px 0;
+  }
+  .today-widget .tw-month {
+    font-family: 'Cinzel', serif; font-size: .95rem; letter-spacing: .15em;
+  }
+
+  .calendar-container {
+    background: var(--cream);
+    border-radius: 4px;
+    box-shadow: 0 2px 16px var(--shadow), 0 0 0 1px rgba(201,148,60,0.15);
+    overflow: hidden;
+  }
+  .cal-header {
+    background: var(--crimson);
+    background-image: linear-gradient(135deg, var(--crimson) 0%, var(--crimson-dk) 100%);
+    padding: 14px 16px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .cal-header h2 {
+    font-family: 'Cinzel', serif; font-size: 1rem;
+    letter-spacing: .1em; color: var(--gold-lt); font-weight:600;
+  }
+  .cal-nav-btn {
+    background: rgba(201,148,60,0.2); border: 1px solid rgba(201,148,60,0.3);
+    color: var(--gold-lt); width: 28px; height: 28px; border-radius: 2px;
+    cursor: pointer; font-size: 1rem; line-height: 1;
+    display: flex; align-items: center; justify-content: center;
+    transition: all .2s;
+  }
+  .cal-nav-btn:hover { background: rgba(201,148,60,0.4); }
+  .cal-month-year {
+    font-family: 'Cinzel', serif; font-size: .75rem;
+    letter-spacing: .2em; color: rgba(232,196,122,0.7);
+    text-align: center; padding: 6px 16px;
+    border-bottom: 1px solid var(--parchment-dk);
+    text-transform: uppercase;
+  }
+  .cal-grid {
+    display: grid; grid-template-columns: repeat(7, 1fr);
+    padding: 8px;
+    gap: 2px;
+  }
+  .cal-dow {
+    font-family: 'Cinzel', serif; font-size: .58rem;
+    letter-spacing: .1em; text-transform: uppercase;
+    color: var(--gold); text-align: center;
+    padding: 4px 0;
+  }
+  .cal-day {
+    aspect-ratio: 1; display: flex; align-items: center; justify-content: center;
+    font-family: 'EB Garamond', serif; font-size: .9rem;
+    cursor: pointer; border-radius: 2px;
+    transition: all .2s; position: relative;
+    border: 1px solid transparent;
+  }
+  .cal-day:hover {
+    background: rgba(201,148,60,0.12);
+    border-color: rgba(201,148,60,0.3);
+    color: var(--crimson);
+  }
+  .cal-day.empty { cursor: default; }
+  .cal-day.today {
+    background: var(--crimson);
+    color: #fff; font-weight: 600;
+    box-shadow: 0 2px 8px rgba(123,30,30,0.4);
+  }
+  .cal-day.today:hover { background: var(--crimson-dk); }
+  .cal-day.selected {
+    background: var(--gold);
+    color: var(--ink); font-weight: 600;
+    box-shadow: 0 2px 8px rgba(201,148,60,0.4);
+  }
+  .cal-day.selected:hover { background: #B8852E; }
+  .cal-day.sunday { color: var(--crimson); }
+  .cal-day.sunday.today, .cal-day.sunday.selected { color: #fff; }
+  .cal-day.has-special::after {
+    content: ''; position: absolute; bottom: 2px; left: 50%; transform: translateX(-50%);
+    width: 4px; height: 4px; border-radius: 50%; background: var(--gold);
+  }
+  .cal-day.today.has-special::after, .cal-day.selected.has-special::after {
+    background: rgba(255,255,255,0.7);
+  }
+  .month-jump {
+    padding: 10px 16px;
+    border-top: 1px solid var(--parchment-dk);
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px;
+  }
+  .month-btn {
+    font-family: 'Cinzel', serif; font-size: .62rem;
+    letter-spacing: .05em; text-align: center; padding: 5px 2px;
+    background: none; border: 1px solid transparent;
+    cursor: pointer; border-radius: 2px; color: var(--ink-soft);
+    transition: all .2s;
+  }
+  .month-btn:hover { border-color: var(--gold); color: var(--crimson); }
+  .month-btn.active { background: var(--crimson); color: var(--gold-lt); border-color: var(--crimson); }
+
+  /* ── VERSE OF THE DAY WIDGET ── */
+  .votd-widget {
+    background: var(--cream);
+    border: 1px solid rgba(201,148,60,0.25);
+    border-left: 3px solid var(--gold);
+    border-radius: 4px; padding: 18px 20px;
+    box-shadow: 0 2px 12px var(--shadow);
+  }
+  .votd-label {
+    font-family: 'Cinzel', serif; font-size: .62rem;
+    letter-spacing: .3em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 10px;
+  }
+  .votd-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic; font-size: 1.05rem; line-height: 1.6;
+    color: var(--crimson-dk);
+  }
+  .votd-ref {
+    font-family: 'Cinzel', serif; font-size: .68rem;
+    letter-spacing: .15em; color: var(--gold);
+    margin-top: 8px; text-align: right;
+  }
+
+  /* ── HOLIDAYS/SPECIAL DAYS WIDGET ── */
+  .special-widget {
+    background: var(--cream);
+    border-radius: 4px; padding: 16px 18px;
+    box-shadow: 0 2px 12px var(--shadow), 0 0 0 1px rgba(201,148,60,0.15);
+  }
+  .special-widget h3 {
+    font-family: 'Cinzel', serif; font-size: .7rem;
+    letter-spacing: .25em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 12px;
+    border-bottom: 1px solid var(--parchment-dk); padding-bottom: 8px;
+  }
+  .special-item {
+    display: flex; gap: 10px; margin-bottom: 8px;
+    padding-bottom: 8px; border-bottom: 1px solid var(--parchment-dk);
+  }
+  .special-item:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+  .special-date-badge {
+    background: var(--crimson); color: var(--gold-lt);
+    font-family: 'Cinzel', serif; font-size: .65rem;
+    padding: 3px 7px; border-radius: 2px; flex-shrink: 0;
+    line-height: 1.4; text-align: center;
+  }
+  .special-info-name {
+    font-family: 'EB Garamond', serif; font-size: .92rem;
+    color: var(--ink-soft); font-weight: 500;
+  }
+  .special-info-desc {
+    font-family: 'EB Garamond', serif; font-size: .8rem;
+    font-style: italic; color: rgba(30,22,16,0.5);
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    text-align: center; padding: 28px;
+    font-family: 'Cinzel', serif; font-size: .72rem;
+    letter-spacing: .2em; color: rgba(30,22,16,0.35);
+    border-top: 1px solid rgba(201,148,60,0.2);
+  }
+  footer span { color: var(--crimson); }
+
+  /* ── RESPONSIVE ── */
+  @media(max-width: 900px){
+    .page-wrap { grid-template-columns: 1fr; }
+    .sidebar { order: -1; }
+    .header-verse { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ══════════ HEADER ══════════ -->
+<header>
+  <div class="header-inner">
+    <div class="header-cross">✝</div>
+    <div class="header-text">
+      <h1>Daily Bread</h1>
+      <p>Christian Devotional &nbsp;·&nbsp; 2027</p>
+    </div>
+    <div class="header-verse">
+      "Your word is a lamp to my feet and a light to my path."<br>
+      <span style="font-family:'Cinzel',serif;font-size:.75rem;letter-spacing:.15em;opacity:.7;">— Psalm 119:105</span>
+    </div>
+  </div>
+</header>
+
+<!-- ══════════ MAIN ══════════ -->
+<div class="page-wrap">
+
+  <!-- LEFT: DEVOTIONAL -->
+  <main>
+    <div class="devotional-card">
+      <div class="devotional-banner">
+        <div class="dev-date-tag" id="dev-date-tag">Loading…</div>
+        <div class="dev-title" id="dev-title">—</div>
+        <span class="dev-scripture-ref" id="dev-ref">—</span>
+      </div>
+      <div class="month-theme">
+        <span class="month-theme-label">Monthly Theme</span>
+        <span class="month-theme-text" id="month-theme-text">—</span>
+      </div>
+      <div class="dev-body">
+        <div class="dev-verse-block">
+          <div class="dev-verse-text" id="dev-verse">—</div>
+          <div class="dev-verse-cite" id="dev-verse-cite">—</div>
+        </div>
+        <div class="dev-section-label">Reflection</div>
+        <div class="dev-reflection" id="dev-reflection">
+          <p>—</p>
+        </div>
+        <div class="dev-prayer-block">
+          <div class="dev-section-label" style="margin-bottom:10px;">Prayer</div>
+          <div class="dev-prayer-text" id="dev-prayer">—</div>
+        </div>
+        <div class="dev-key-thought">
+          <div class="key-icon">🕊️</div>
+          <div class="key-text" id="dev-key">—</div>
+        </div>
+      </div>
+      <div class="dev-nav">
+        <button class="nav-btn" onclick="navigateDay(-1)">← Previous Day</button>
+        <div class="nav-day-count" id="nav-day-count">Day — of 365</div>
+        <button class="nav-btn" onclick="navigateDay(1)">Next Day →</button>
+      </div>
+    </div>
+  </main>
+
+  <!-- RIGHT: SIDEBAR -->
+  <aside class="sidebar">
+
+    <!-- Today Widget -->
+    <div class="today-widget">
+      <div class="tw-label">Today in 2027</div>
+      <div class="tw-date" id="tw-day">—</div>
+      <div class="tw-month" id="tw-month">—</div>
+    </div>
+
+    <!-- Verse of the Day -->
+    <div class="votd-widget">
+      <div class="votd-label">✦ &nbsp;Verse of the Day</div>
+      <div class="votd-text" id="votd-text">—</div>
+      <div class="votd-ref" id="votd-ref">—</div>
+    </div>
+
+    <!-- Calendar -->
+    <div class="calendar-container">
+      <div class="cal-header">
+        <button class="cal-nav-btn" onclick="changeMonth(-1)">&#8249;</button>
+        <h2 id="cal-title">— 2027</h2>
+        <button class="cal-nav-btn" onclick="changeMonth(1)">&#8250;</button>
+      </div>
+      <div class="cal-month-year" id="cal-subtitle">—</div>
+      <div class="cal-grid" id="cal-grid"></div>
+      <div class="month-jump" id="month-jump"></div>
+    </div>
+
+    <!-- Special Christian Days 2027 -->
+    <div class="special-widget">
+      <h3>✝ &nbsp;Christian Calendar 2027</h3>
+      <div class="special-item">
+        <div class="special-date-badge">Jan 1</div>
+        <div><div class="special-info-name">New Year's Day</div><div class="special-info-desc">Covenant of New Beginnings</div></div>
+      </div>
+      <div class="special-item">
+        <div class="special-date-badge">Jan 6</div>
+        <div><div class="special-info-name">Epiphany</div><div class="special-info-desc">Manifestation of Christ to the Nations</div></div>
+      </div>
+      <div class="special-item">
+        <div class="special-date-badge">Feb 17</div>
+        <div><div class="special-info-name">Ash Wednesday</div><div class="special-info-desc">Beginning of Lent — 40 Days</div></div>
+      </div>
+      <div class="special-item">
+        <div class="special-date-badge">Mar 21</div>
+        <div><div class="special-info-name">Palm Sunday</div><div class="special-info-desc">Triumphal Entry of Christ</div></div>
+      </div>
+      <div class="special-item">
+        <div class="special-date-badge">Mar 26</div>
+        <div><div class="special-info-name">Good Friday</div><div class="special-info-desc">The Crucifixion of Our Lord</div></div>
+      </div>
+      <div class="special-item">
+        <div class="special-date-badge">Mar 28</div>
+        <div><div class="special-info-name">Easter Sunday 🌅</div><div class="special-info-desc">He is Risen! Victory over Death</div></div>
+      </div>
+      <div class="special-item">
+        <div class="special-date-badge">May 6</div>
+        <div><div class="special-info-name">Ascension Day</div><div class="special-info-desc">Christ's Ascension to the Father</div></div>
+      </div>
+      <div class="special-item">
+        <div class="special-date-badge">May 16</div>
+        <div><div class="special-info-name">Pentecost Sunday 🔥</div><div class="special-info-desc">Outpouring of the Holy Spirit</div></div>
+      </div>
+      <div class="special-item">
+        <div class="special-date-badge">Nov 28</div>
+        <div><div class="special-info-name">Advent Begins</div><div class="special-info-desc">Awaiting the Coming King</div></div>
+      </div>
+      <div class="special-item">
+        <div class="special-date-badge">Dec 25</div>
+        <div><div class="special-info-name">Christmas Day 🌟</div><div class="special-info-desc">Immanuel — God With Us</div></div>
+      </div>
+    </div>
+
+  </aside>
+</div>
+
+<footer>
+  <p>&copy; 2027 Daily Bread Devotional &nbsp;·&nbsp; <span>"The grass withers, the flower fades, but the word of our God stands forever."</span> &nbsp;·&nbsp; Isaiah 40:8</p>
+</footer>
+
+<script>
+// ══════════════════════════════════════════════════════════════
+//  MONTHLY THEMES
+// ══════════════════════════════════════════════════════════════
+const MONTHLY_THEMES = [
+  "New Beginnings in Christ — Genesis & Psalms",
+  "God's Unfailing Love — John & 1 Corinthians 13",
+  "The Journey to the Cross — Isaiah & Luke",
+  "Resurrection & New Life — John & Romans 6–8",
+  "Walking in the Spirit — Acts & Galatians",
+  "Praise & Worship — Psalms 95–150",
+  "Freedom in Christ — Galatians & Romans",
+  "Strength to Endure — Hebrews & James",
+  "Return to the Word — Psalm 119 & 2 Timothy",
+  "Seasons of Faith — Ecclesiastes, Ruth & Proverbs",
+  "A Heart of Gratitude — Philippians & Colossians",
+  "The Advent of the King — Isaiah & Revelation"
+];
+
+// ══════════════════════════════════════════════════════════════
+//  SPECIAL DAYS (M-D format, 0-indexed month)
+// ══════════════════════════════════════════════════════════════
+const SPECIAL_DAYS = {
+  "0-1": true, "0-6": true, "1-17": true, "2-21": true,
+  "2-26": true, "2-28": true, "4-6": true, "4-16": true,
+  "10-28": true, "11-25": true
+};
+
+// ══════════════════════════════════════════════════════════════
+//  DEVOTIONAL DATA — full 365-day system
+// ══════════════════════════════════════════════════════════════
+
+// Scripture pools per month
+const SCRIPTURES = [
+  // Jan
+  [
+    {ref:"Isaiah 43:19",verse:"See, I am doing a new thing! Now it springs up; do you not perceive it? I am making a way in the wilderness and streams in the wasteland."},
+    {ref:"Lamentations 3:22–23",verse:"Because of the LORD's great love we are not consumed, for his compassions never fail. They are new every morning; great is your faithfulness."},
+    {ref:"2 Corinthians 5:17",verse:"Therefore, if anyone is in Christ, the new creation has come: The old has gone, the new is here!"},
+    {ref:"Joshua 1:9",verse:"Have I not commanded you? Be strong and courageous. Do not be afraid; do not be discouraged, for the LORD your God will be with you wherever you go."},
+    {ref:"Psalm 27:1",verse:"The LORD is my light and my salvation — whom shall I fear? The LORD is the stronghold of my life — of whom shall I be afraid?"},
+    {ref:"Proverbs 3:5–6",verse:"Trust in the LORD with all your heart and lean not on your own understanding; in all your ways submit to him, and he will make your paths straight."},
+    {ref:"Jeremiah 29:11",verse:"'For I know the plans I have for you,' declares the LORD, 'plans to prosper you and not to harm you, plans to give you hope and a future.'"},
+  ],
+  // Feb
+  [
+    {ref:"1 John 4:16",verse:"And so we know and rely on the love God has for us. God is love. Whoever lives in love lives in God, and God in them."},
+    {ref:"Romans 8:38–39",verse:"For I am convinced that neither death nor life, neither angels nor demons... will be able to separate us from the love of God that is in Christ Jesus our Lord."},
+    {ref:"1 Corinthians 13:4–5",verse:"Love is patient, love is kind. It does not envy, it does not boast, it is not proud. It does not dishonor others, it is not self-seeking."},
+    {ref:"John 3:16",verse:"For God so loved the world that he gave his one and only Son, that whoever believes in him shall not perish but have eternal life."},
+    {ref:"Zephaniah 3:17",verse:"The LORD your God is with you, the Mighty Warrior who saves. He will take great delight in you; in his love he will no longer rebuke you, but will rejoice over you with singing."},
+    {ref:"Ephesians 3:17–18",verse:"I pray that you, being rooted and established in love, may have power, together with all the Lord's holy people, to grasp how wide and long and high and deep is the love of Christ."},
+    {ref:"Song of Solomon 8:7",verse:"Many waters cannot quench love; rivers cannot wash it away. If one were to give all the wealth of one's house for love, it would be utterly scorned."},
+  ],
+  // Mar
+  [
+    {ref:"Isaiah 53:5",verse:"But he was pierced for our transgressions, he was crushed for our iniquities; the punishment that brought us peace was on him, and by his wounds we are healed."},
+    {ref:"John 10:11",verse:"I am the good shepherd. The good shepherd lays down his life for the sheep."},
+    {ref:"Luke 9:23",verse:"Whoever wants to be my disciple must deny themselves and take up their cross daily and follow me."},
+    {ref:"Galatians 2:20",verse:"I have been crucified with Christ and I no longer live, but Christ lives in me. The life I now live in the body, I live by faith in the Son of God, who loved me and gave himself for me."},
+    {ref:"Hebrews 12:2",verse:"Fixing our eyes on Jesus, the pioneer and perfecter of faith. For the joy set before him he endured the cross, scorning its shame, and sat down at the right hand of the throne of God."},
+    {ref:"Romans 5:8",verse:"But God demonstrates his own love for us in this: While we were still sinners, Christ died for us."},
+    {ref:"John 15:13",verse:"Greater love has no one than this: to lay down one's life for one's friends."},
+  ],
+  // Apr
+  [
+    {ref:"John 11:25–26",verse:"Jesus said to her, 'I am the resurrection and the life. The one who believes in me will live, even though they die; and whoever lives by believing in me will never die.'"},
+    {ref:"Romans 6:4",verse:"We were therefore buried with him through baptism into death in order that, just as Christ was raised from the dead through the glory of the Father, we too may live a new life."},
+    {ref:"1 Corinthians 15:55",verse:"'Where, O death, is your victory? Where, O death, is your sting?' The sting of death is sin, and the power of sin is the law. But thanks be to God! He gives us the victory through our Lord Jesus Christ."},
+    {ref:"Luke 24:6–7",verse:"He is not here; he has risen! Remember how he told you, while he was still with you in Galilee: 'The Son of Man must be delivered over to the hands of sinners, be crucified and on the third day be raised again.'"},
+    {ref:"Colossians 3:1",verse:"Since, then, you have been raised with Christ, set your hearts on things above, where Christ is, seated at the right hand of God."},
+    {ref:"Romans 8:11",verse:"And if the Spirit of him who raised Jesus from the dead is living in you, he who raised Christ from the dead will also give life to your mortal bodies because of his Spirit who lives in you."},
+    {ref:"Revelation 1:18",verse:"I am the Living One; I was dead, and now look, I am alive for ever and ever! And I hold the keys of death and Hades."},
+  ],
+  // May
+  [
+    {ref:"Acts 1:8",verse:"But you will receive power when the Holy Spirit comes on you; and you will be my witnesses in Jerusalem, and in all Judea and Samaria, and to the ends of the earth."},
+    {ref:"Galatians 5:22–23",verse:"But the fruit of the Spirit is love, joy, peace, forbearance, kindness, goodness, faithfulness, gentleness and self-control. Against such things there is no law."},
+    {ref:"Romans 8:26",verse:"In the same way, the Spirit helps us in our weakness. We do not know what we ought to pray for, but the Spirit himself intercedes for us through wordless groans."},
+    {ref:"John 14:26",verse:"But the Advocate, the Holy Spirit, whom the Father will send in my name, will teach you all things and will remind you of everything I have said to you."},
+    {ref:"Ephesians 5:18",verse:"Do not get drunk on wine, which leads to debauchery. Instead, be filled with the Spirit."},
+    {ref:"John 16:13",verse:"But when he, the Spirit of truth, comes, he will guide you into all the truth. He will not speak on his own; he will speak only what he hears, and he will tell you what is yet to come."},
+    {ref:"Ezekiel 37:14",verse:"I will put my Spirit in you and you will live, and I will settle you in your own land. Then you will know that I the LORD have spoken, and I have done it, declares the LORD."},
+  ],
+  // Jun
+  [
+    {ref:"Psalm 95:1–2",verse:"Come, let us sing for joy to the LORD; let us shout aloud to the Rock of our salvation. Let us come before him with thanksgiving and extol him with music and song."},
+    {ref:"Psalm 100:4",verse:"Enter his gates with thanksgiving and his courts with praise; give thanks to him and praise his name."},
+    {ref:"Psalm 19:1",verse:"The heavens declare the glory of God; the skies proclaim the work of his hands."},
+    {ref:"Revelation 4:11",verse:"'You are worthy, our Lord and God, to receive glory and honor and power, for you created all things, and by your will they were created and have their being.'"},
+    {ref:"Psalm 150:6",verse:"Let everything that has breath praise the LORD. Praise the LORD."},
+    {ref:"Psalm 66:1–2",verse:"Shout for joy to God, all the earth! Sing the glory of his name; make his praise glorious."},
+    {ref:"Colossians 3:16",verse:"Let the message of Christ dwell among you richly as you teach and admonish one another with all wisdom through psalms, hymns, and songs from the Spirit, singing to God with gratitude in your hearts."},
+  ],
+  // Jul
+  [
+    {ref:"Galatians 5:1",verse:"It is for freedom that Christ has set us free. Stand firm, then, and do not let yourselves be burdened again by a yoke of slavery."},
+    {ref:"Romans 8:1–2",verse:"Therefore, there is now no condemnation for those who are in Christ Jesus, because through Christ Jesus the law of the Spirit who gives life has set you free from the law of sin and death."},
+    {ref:"John 8:36",verse:"So if the Son sets you free, you will be free indeed."},
+    {ref:"2 Corinthians 3:17",verse:"Now the Lord is the Spirit, and where the Spirit of the Lord is, there is freedom."},
+    {ref:"Psalm 32:7",verse:"You are my hiding place; you will protect me from trouble and surround me with songs of deliverance."},
+    {ref:"Isaiah 61:1",verse:"The Spirit of the Sovereign LORD is on me, because the LORD has anointed me to proclaim good news to the poor. He has sent me to bind up the brokenhearted, to proclaim freedom for the captives."},
+    {ref:"Romans 6:18",verse:"You have been set free from sin and have become slaves to righteousness."},
+  ],
+  // Aug
+  [
+    {ref:"James 1:2–4",verse:"Consider it pure joy, my brothers and sisters, whenever you face trials of many kinds, because you know that the testing of your faith produces perseverance. Let perseverance finish its work so that you may be mature and complete, not lacking anything."},
+    {ref:"Hebrews 12:1",verse:"Therefore, since we are surrounded by such a great cloud of witnesses, let us throw off everything that hinders and the sin that so easily entangles. And let us run with perseverance the race marked out for us."},
+    {ref:"Romans 5:3–4",verse:"Not only so, but we also glory in our sufferings, because we know that suffering produces perseverance; perseverance, character; and character, hope."},
+    {ref:"2 Timothy 4:7",verse:"I have fought the good fight, I have finished the race, I have kept the faith."},
+    {ref:"Isaiah 40:31",verse:"But those who hope in the LORD will renew their strength. They will soar on wings like eagles; they will run and not grow weary, they will walk and not be faint."},
+    {ref:"Job 23:10",verse:"But he knows the way that I take; when he has tested me, I will come forth as gold."},
+    {ref:"Philippians 4:13",verse:"I can do all this through him who gives me strength."},
+  ],
+  // Sep
+  [
+    {ref:"Psalm 119:105",verse:"Your word is a lamp for my feet, a light on my path."},
+    {ref:"2 Timothy 3:16–17",verse:"All Scripture is God-breathed and is useful for teaching, rebuking, correcting and training in righteousness, so that the servant of God may be thoroughly equipped for every good work."},
+    {ref:"Hebrews 4:12",verse:"For the word of God is alive and active. Sharper than any double-edged sword, it penetrates even to dividing soul and spirit, joints and marrow; it judges the thoughts and attitudes of the heart."},
+    {ref:"Deuteronomy 8:3",verse:"He humbled you, causing you to hunger and then feeding you with manna… to teach you that man does not live on bread alone but on every word that comes from the mouth of the LORD."},
+    {ref:"Psalm 119:11",verse:"I have hidden your word in my heart that I might not sin against you."},
+    {ref:"Joshua 1:8",verse:"Keep this Book of the Law always on your lips; meditate on it day and night, so that you may be careful to do everything written in it. Then you will be prosperous and successful."},
+    {ref:"John 1:1",verse:"In the beginning was the Word, and the Word was with God, and the Word was God."},
+  ],
+  // Oct
+  [
+    {ref:"Ecclesiastes 3:1",verse:"There is a time for everything, and a season for every activity under the heavens."},
+    {ref:"Ruth 1:16",verse:"Where you go I will go, and where you stay I will stay. Your people will be my people and your God my God."},
+    {ref:"Proverbs 31:25",verse:"She is clothed with strength and dignity; she can laugh at the days to come."},
+    {ref:"Psalm 46:1",verse:"God is our refuge and strength, an ever-present help in trouble."},
+    {ref:"Proverbs 16:3",verse:"Commit to the LORD whatever you do, and he will establish your plans."},
+    {ref:"Lamentations 3:40",verse:"Let us examine our ways and test them, and let us return to the LORD."},
+    {ref:"Psalm 84:11",verse:"For the LORD God is a sun and shield; the LORD bestows favor and honor; no good thing does he withhold from those whose walk is blameless."},
+  ],
+  // Nov
+  [
+    {ref:"Philippians 4:6–7",verse:"Do not be anxious about anything, but in every situation, by prayer and petition, with thanksgiving, present your requests to God. And the peace of God, which transcends all understanding, will guard your hearts and your minds in Christ Jesus."},
+    {ref:"1 Thessalonians 5:18",verse:"Give thanks in all circumstances; for this is God's will for you in Christ Jesus."},
+    {ref:"Colossians 3:15",verse:"Let the peace of Christ rule in your hearts, since as members of one body you were called to peace. And be thankful."},
+    {ref:"Psalm 107:1",verse:"Give thanks to the LORD, for he is good; his love endures forever."},
+    {ref:"Ephesians 5:20",verse:"Always giving thanks to God the Father for everything, in the name of our Lord Jesus Christ."},
+    {ref:"Psalm 136:1",verse:"Give thanks to the LORD, for he is good. His love endures forever."},
+    {ref:"Luke 17:15–16",verse:"One of them, when he saw he was healed, came back, praising God in a loud voice. He threw himself at Jesus' feet and thanked him."},
+  ],
+  // Dec
+  [
+    {ref:"Isaiah 9:6",verse:"For to us a child is born, to us a son is given, and the government will be on his shoulders. And he will be called Wonderful Counselor, Mighty God, Everlasting Father, Prince of Peace."},
+    {ref:"Matthew 1:23",verse:"'The virgin will conceive and give birth to a son, and they will call him Immanuel' (which means 'God with us')."},
+    {ref:"Luke 2:11",verse:"Today in the town of David a Savior has been born to you; he is the Messiah, the Lord."},
+    {ref:"John 1:14",verse:"The Word became flesh and made his dwelling among us. We have seen his glory, the glory of the one and only Son, who came from the Father, full of grace and truth."},
+    {ref:"Micah 5:2",verse:"'But you, Bethlehem Ephrathah, though you are small among the clans of Judah, out of you will come for me one who will be ruler over Israel, whose origins are from of old, from ancient times.'"},
+    {ref:"Revelation 22:20",verse:"He who testifies to these things says, 'Yes, I am coming soon.' Amen. Come, Lord Jesus."},
+    {ref:"Luke 1:37",verse:"For no word from God will ever fail."},
+  ]
+];
+
+// Title pools per month
+const TITLES = [
+  // Jan
+  ["A New Beginning","His Mercies Are New","Step Into the Unknown with God","Every Morning, Grace","The God Who Makes All Things New","Trust His Pathway","Your Future is in His Hands"],
+  // Feb
+  ["The Love That Never Quits","Rooted in His Love","God Sings Over You","Agape — The Perfect Love","Nothing Can Separate","Love That Surpasses Knowledge","Rivers Cannot Quench It"],
+  // Mar
+  ["Take Up Your Cross","The Good Shepherd's Sacrifice","He Was Pierced for Us","Dying to Self, Living in Christ","Fix Your Eyes on Jesus","While We Were Still Sinners","No Greater Love"],
+  // Apr
+  ["He is Risen!","Death Has No Victory","Walk in Resurrection Life","Alive in Christ","Raised with Him","The Keys of Death & Hades","He Said He Would Rise"],
+  // May
+  ["You Shall Receive Power","Fruit of the Spirit","The Spirit Intercedes","He Will Guide You","Filled and Overflowing","The Spirit of Truth","Breathe on Us, Holy Spirit"],
+  // Jun
+  ["Come, Let Us Sing!","Enter His Gates","The Heavens Declare","Worthy of All Praise","Let Everything Praise Him","Shout for Joy","A Grateful Song"],
+  // Jul
+  ["Free Indeed","No Condemnation","Where the Spirit is, There is Freedom","Hidden in Christ","He Sets the Captives Free","Slaves to Righteousness","Stand Firm in Freedom"],
+  // Aug
+  ["Count It All Joy","Run with Perseverance","Glory in Sufferings","Fight the Good Fight","Soar on Eagle's Wings","Coming Forth as Gold","Strength Through Christ"],
+  // Sep
+  ["A Lamp and a Light","God-Breathed and Alive","Sharper than a Sword","Man Does Not Live by Bread Alone","His Word Hidden in Your Heart","Meditate Day and Night","In the Beginning was the Word"],
+  // Oct
+  ["A Season for Everything","Where You Go, I Will Go","Clothed with Strength","Our Refuge and Strength","Commit Your Ways to Him","Return to the LORD","His Shield and Sun"],
+  // Nov
+  ["Peace That Surpasses Understanding","Give Thanks in All Things","Let Peace Rule","His Love Endures Forever","Always Giving Thanks","An Everlasting Love","The One Who Came Back"],
+  // Dec
+  ["Wonderful Counselor","Immanuel — God with Us","A Savior is Born","The Word Became Flesh","From Ancient Times","Come, Lord Jesus","No Word of God Will Fail"]
+];
+
+// Reflection templates
+const REFLECTIONS = [
+  (t, s, ref, m) => [
+    `In every new season, the Lord calls us to release the weight of yesterday and step boldly into what He has prepared. The prophet Isaiah penned these words not to a comfortable people, but to a nation in exile — yet the promise stands undiminished for us today. If God could carve streams through wasteland for ancient Israel, He can make a way in whatever desert you are facing this very hour.`,
+    `Do not let the uncertainty of what lies ahead paralyze your faith. God never promised us a map of the entire journey — He promised Himself as Guide. Today, as you open your hands to the possibilities of this new day in Christ, declare that His sovereignty is greater than any obstacle you see. The newness He offers is not merely a fresh start; it is a deep transformation worked by the Holy Spirit in the willing heart.`
+  ],
+  (t, s, ref, m) => [
+    `The love of God is not a sentiment reserved for our best moments. It is a fierce, covenant commitment that pursues us at our lowest point — the kind of love Paul describes in Romans 8, immovable against every force in heaven or earth. Take a moment to let this truth settle into the deep places of your heart: you are not loved because you earned it; you are loved because God is love.`,
+    `In a world where affection is often conditional and fleeting, the agape love of God stands as a bedrock reality. Receive it today not just as a theological statement, but as a living experience. Let it change how you see yourself in the mirror, how you treat the difficult person in your life, and how you approach the Lord in prayer. His love is the foundation on which every other truth about your identity in Christ is built.`
+  ],
+  (t, s, ref, m) => [
+    `The cross is both the most scandalous and the most glorious event in human history. On that dark Friday, all of heaven held its breath as the Son of God voluntarily took upon Himself every sin, every shame, and every sorrow of the human race. Isaiah saw it coming seven centuries before it happened — a Servant, disfigured beyond recognition, bearing the punishment that belonged to us.`,
+    `We are not meant to observe the cross from a safe distance. The call to "take up your cross daily" means that we are invited into a life of surrender — choosing His will above our comfort, His kingdom above our ambitions. This is not the path of loss but of ultimate gain. For those who lose their life for His sake, Jesus promises, will find it. The cross is not the end of your story; it is the beginning of everything real.`
+  ],
+  (t, s, ref, m) => [
+    `Easter morning shattered every human assumption about what God was capable of. The disciples walked to the tomb expecting the finality of grief — and found instead an empty grave and a living Savior. The resurrection of Jesus Christ is not a beautiful legend; it is a historical, bodily fact upon which our entire faith stands. Without it, as Paul declares, our faith is futile. With it, everything changes.`,
+    `The same power that rolled away the stone and raised Jesus from the dead now lives inside every believer through the Holy Spirit. That means the resurrection is not just a past event you believe — it is a present reality you inhabit. Wherever in your life something feels dead today — a dream, a relationship, a sense of calling — bring it to the risen Lord. He specializes in resurrection.`
+  ],
+  (t, s, ref, m) => [
+    `On the day of Pentecost, one hundred and twenty ordinary people entered an upper room and exited as a fire-lit community that would turn the world upside down. The Holy Spirit is not a secondary doctrine or an optional upgrade to the Christian life. He is the very presence and power of God dwelling within you — your Counselor, your Comforter, and your guide into all truth.`,
+    `You do not have to face this day in your own wisdom or your own strength. The Spirit who hovered over the waters at creation, who anointed Jesus for ministry, and who empowered the early church is available to you right now. Yield to Him. Ask Him to lead your decisions, to soften your heart, and to produce in you the fruit that only He can grow. A Spirit-filled life is not noisy or frantic — it is deeply rooted, fruitful, and full of peace.`
+  ],
+  (t, s, ref, m) => [
+    `Praise is not merely an emotional response to good circumstances — it is a powerful spiritual discipline that realigns our perspective with heaven's perspective. The psalmists often began their songs in the depths of despair, and through the act of praising, found themselves lifted to a higher plane of trust. When we enter His gates with thanksgiving, we are not telling God something He did not know; we are training our own hearts to remember what is true.`,
+    `Creation itself is engaged in unceasing worship. The mountains rise, the seas roar, the birds sing, and the stars wheel across the night sky — all declaring the glory of their Maker. You, made in God's image, are the pinnacle of His creation, uniquely designed to offer the sacrifice of praise. Let your worship today be deliberate and whole-hearted, whether you feel like it or not. Something shifts in the spiritual atmosphere when God's people choose to praise.`
+  ],
+  (t, s, ref, m) => [
+    `Freedom is the very heartbeat of the gospel. Jesus did not die and rise again to give you a better set of rules to follow; He gave His life to set you gloriously and permanently free. The shackles that once bound you — fear, shame, addiction, guilt, the opinions of others — have been broken at the cross. The apostle Paul urges believers to stand firm in this freedom, because the enemy will always try to lure us back into old forms of bondage.`,
+    `True freedom in Christ is not the license to do whatever we please; it is the liberation to become who God always intended us to be. It is the freedom to love without fear, to serve without resentment, to forgive without conditions. Today, wherever you sense chains trying to re-form around your wrists, declare aloud: "Whom the Son sets free is free indeed." Live from that declaration, not toward it.`
+  ],
+  (t, s, ref, m) => [
+    `The Christian life was never promised to be without difficulty. In fact, Scripture seems to suggest the opposite — that the path of discipleship will include valleys, testing, and seasons that stretch us beyond our natural capacity. But here is the stunning truth woven through James chapter one: God is not absent in those seasons. He is at work in them, shaping something in you that comfort alone could never produce.`,
+    `Perseverance is a virtue forged in the furnace of difficulty. The athlete who trains through pain becomes stronger; the believer who endures through trial becomes mature. This is not a call to manufacture happiness in suffering, but to possess a settled confidence that the One who began a good work in you is faithful to complete it. Your present struggle is not your final chapter. Hold on. He is holding you.`
+  ],
+  (t, s, ref, m) => [
+    `In an age of instant information and perpetual noise, the discipline of dwelling in Scripture has become countercultural and desperately needed. God's Word is not a collection of inspiring sayings — it is a living, breathing communication from the Creator to His creation. The writer of Hebrews compares it to a sharp sword that cuts to the very heart of who we are, exposing what needs to change and illuminating the path forward.`,
+    `To meditate on Scripture is not to empty the mind but to fill it with truth. When Joshua faced the daunting task of leading a nation into an unknown territory, God's prescription was not a strategic plan but a spiritual discipline: "Meditate on this Book of the Law day and night." The same principle holds for you. When you do not know what to do, go back to the Word. Let it be the plumb line for every decision, the comfort in every sorrow, and the joy of your heart.`
+  ],
+  (t, s, ref, m) => [
+    `Ecclesiastes teaches us that there is wisdom in accepting the rhythm of seasons that God has woven into all of creation and into the fabric of human life. There are seasons of planting and seasons of harvest, seasons of mourning and seasons of dancing. The wise person does not resist these rhythms but learns to discern what the current season requires and what it is offering.`,
+    `Your faith journey will have its autumn seasons — times of letting go, stripping back, and trusting God in what feels like barrenness. These seasons are not spiritual failure. They are preparation. The trees that endure winter's stripping are the ones that burst into fullest bloom in spring. Trust the Gardener. He knows exactly what your soul needs in this moment, and He is tending to you with patient, skilled hands.`
+  ],
+  (t, s, ref, m) => [
+    `Gratitude is the language of a heart that truly understands grace. When we consider what we deserved — the full weight of sin and its consequences — and then look at what we have received instead: forgiveness, adoption, the very Spirit of God, an eternal inheritance — how could we remain silent? The apostle Paul, writing from a prison cell, still managed to pen some of the most joy-saturated words in Scripture.`,
+    `Thanksgiving is not contingent on circumstances. Paul writes "in every situation" and "in all circumstances," which means the practice of gratitude is meant to transcend our feelings about our situation. This does not require pretending everything is fine. It requires anchoring our attention to the unchangeable goodness of God even while acknowledging the pain of the moment. Begin today with three specific things you are thankful for. Watch how it reorients your entire day.`
+  ],
+  (t, s, ref, m) => [
+    `Advent is the season of holy anticipation. Long before Bethlehem, the prophets strained forward in faith, catching glimpses of the One who was to come — a Suffering Servant, a Mighty King, a Light to the nations, a Prince of Peace. They did not live to see the fulfillment, yet they believed. And on a silent night in a small Middle Eastern town, every ancient promise was wrapped in swaddling cloths and laid in a manger.`,
+    `We who live on this side of the cross have received what the prophets only glimpsed, and yet we too live in a posture of Advent expectation. The same Lord who came as a baby will return as the King of Kings. Every candle lit, every carol sung, every manger scene displayed is a rehearsal of an even greater coming. Come, Lord Jesus — that cry still rings out from the hearts of His people, and He will answer it.`
+  ]
+];
+
+// Prayer templates
+const PRAYERS = [
+  "Heavenly Father, thank You that Your mercies are new every morning. I lay before You the anxieties of a new day and ask You to fill me with Your Spirit. Let me not rely on my own understanding but trust fully in Your guidance. Make a way in my wilderness, Lord — I choose to follow where You lead. In Jesus' name, Amen.",
+  "Lord Jesus, I am undone by the depth and width and height of Your love. Root me deeper in it today. When fear comes knocking, let me answer the door with the truth that nothing can separate me from You. Let Your love flow through me to every person I encounter. Amen.",
+  "Father, I bow before the cross today. Thank You for the price that was paid for my freedom. Help me to carry my cross with gratitude rather than resentment, knowing that death to self is the doorway to resurrection life. Conform me more to Christ today. Amen.",
+  "Risen Lord, I rejoice that the grave could not hold You! Let the power of Your resurrection be alive and active in me today. Wherever death has tried to have the last word in my life, speak Your resurrection word over it. I declare with all my heart: You are risen, and I am alive in You! Amen.",
+  "Holy Spirit, I welcome You into every corner of this day. Guide my thoughts, govern my words, and direct my steps. Produce in me the fruit that only You can grow — love, joy, peace, and gentleness. I do not want to live this day in my own power. Fill me afresh. Amen.",
+  "Lord of all Creation, I lift my voice in praise! You are worthy of everything — every song, every prayer, every moment of my life. When worry tries to steal my peace, let praise be my first response. I enter Your courts with thanksgiving and Your gates with praise. Amen.",
+  "Father God, thank You that I am free. Help me to stand firm and not return to old chains. Where the enemy attempts to reintroduce fear or condemnation, let me stand on the truth: there is no condemnation for those who are in Christ Jesus. I walk in freedom today for Your glory. Amen.",
+  "Lord, I come to You in my weariness. I am not as strong as I sometimes pretend to be. Teach me to find joy even in trial, knowing that You are working something beautiful through this pressure. Give me the grace to persevere — not in my own strength, but in Yours. Amen.",
+  "Word of Life, illuminate my path today. As I open Your Scriptures, speak to me personally and specifically. Let Your truth displace every lie I have believed about myself, about others, and about You. Hide Your Word in my heart so that I carry it with me wherever I go. Amen.",
+  "Lord of Seasons, I trust Your timing. Help me not to despise the winter season I may be in, but to learn what it has to teach me. Give me the patience and faith to wait on You. I know that in Your time, You will cause new things to bloom. Amen.",
+  "Thank You, Father — for breath, for grace, for salvation, for community, for this new day. When ingratitude tries to settle over my heart, break through it with Your goodness. Give me eyes to see what I have rather than mourning what I lack. My cup truly overflows. Amen.",
+  "Come, Lord Jesus. We long for Your return. But while we wait, fill us with Your advent hope. Let us live as those who carry a light in the darkness, announcing that the King has come and will come again. Glory to God in the highest, and peace to all on whom His favor rests. Amen."
+];
+
+// Key thought phrases
+const KEY_THOUGHTS = [
+  "God does not just add to your life — He makes all things new. Let Him.",
+  "You are fully loved before you have done a single thing today.",
+  "The cross was not Plan B. It was God's eternal plan to bring you home.",
+  "Because He lives, everything that matters about your future is secure.",
+  "You don't walk this day alone — the Spirit of the Living God walks with you.",
+  "Praise is not a feeling — it is a choice that changes everything.",
+  "The Son has set you free. Live like it.",
+  "In your weakness, His power is made perfect. Press on.",
+  "God's Word is your most reliable guide. Return to it daily.",
+  "Trust the Gardener. Every season He appoints has purpose.",
+  "Gratitude is the antidote to anxiety. Choose it deliberately today.",
+  "The King is coming. Live in light of that glorious reality."
+];
+
+// ══════════════════════════════════════════════════════════════
+//  VERSE OF THE DAY (cycles through scripture pools)
+// ══════════════════════════════════════════════════════════════
+const VOTD_VERSES = [
+  {text:"Be strong and courageous. Do not be afraid; do not be discouraged, for the LORD your God will be with you wherever you go.", ref:"Joshua 1:9"},
+  {text:"For I know the plans I have for you, declares the LORD, plans to prosper you and not to harm you, plans to give you hope and a future.", ref:"Jeremiah 29:11"},
+  {text:"I can do all this through him who gives me strength.", ref:"Philippians 4:13"},
+  {text:"The LORD is my shepherd, I lack nothing.", ref:"Psalm 23:1"},
+  {text:"Trust in the LORD with all your heart and lean not on your own understanding.", ref:"Proverbs 3:5"},
+  {text:"But those who hope in the LORD will renew their strength. They will soar on wings like eagles.", ref:"Isaiah 40:31"},
+  {text:"For God so loved the world that he gave his one and only Son, that whoever believes in him shall not perish but have eternal life.", ref:"John 3:16"},
+  {text:"The grass withers and the flowers fall, but the word of our God endures forever.", ref:"Isaiah 40:8"},
+  {text:"Cast all your anxiety on him because he cares for you.", ref:"1 Peter 5:7"},
+  {text:"Greater is he that is in you, than he that is in the world.", ref:"1 John 4:4"},
+  {text:"This is the day the LORD has made; we will rejoice and be glad in it.", ref:"Psalm 118:24"},
+  {text:"And we know that in all things God works for the good of those who love him.", ref:"Romans 8:28"}
+];
+
+// ══════════════════════════════════════════════════════════════
+//  CORE STATE
+// ══════════════════════════════════════════════════════════════
+let currentDate = new Date(2027, 0, 1); // Default to Jan 1, 2027
+let calViewMonth = 0; // 0-indexed month for calendar display
+const YEAR = 2027;
+
+// Try to set current date to today if 2027
+(function(){
+  const now = new Date();
+  if(now.getFullYear() === 2027){
+    currentDate = new Date(2027, now.getMonth(), now.getDate());
+    calViewMonth = now.getMonth();
+  }
+})();
+
+// ══════════════════════════════════════════════════════════════
+//  HELPERS
+// ══════════════════════════════════════════════════════════════
+function dayOfYear(date){
+  const start = new Date(date.getFullYear(), 0, 0);
+  const diff  = date - start;
+  return Math.floor(diff / 86400000);
+}
+
+function daysInYear(y){ return ((y%4===0&&y%100!==0)||(y%400===0)) ? 366 : 365; }
+
+const MONTH_NAMES = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+const DOW = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+
+// ══════════════════════════════════════════════════════════════
+//  RENDER DEVOTIONAL
+// ══════════════════════════════════════════════════════════════
+function renderDevotional(){
+  const m  = currentDate.getMonth();
+  const d  = currentDate.getDate();
+  const dy = dayOfYear(currentDate);
+  const scripturesForMonth = SCRIPTURES[m];
+  const scriptureIdx = (d - 1) % scripturesForMonth.length;
+  const scripture  = scripturesForMonth[scriptureIdx];
+  const titlesForMonth = TITLES[m];
+  const titleIdx   = (d - 1) % titlesForMonth.length;
+  const title      = titlesForMonth[titleIdx];
+  const reflection = REFLECTIONS[m](title, scripture.verse, scripture.ref, m);
+  const prayer     = PRAYERS[m];
+  const keyThought = KEY_THOUGHTS[m];
+  const votd       = VOTD_VERSES[dy % VOTD_VERSES.length];
+
+  // Date formatting
+  const dateStr = currentDate.toLocaleDateString('en-US',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+
+  document.getElementById('dev-date-tag').textContent = dateStr;
+  document.getElementById('dev-title').textContent    = title;
+  document.getElementById('dev-ref').textContent      = scripture.ref;
+  document.getElementById('month-theme-text').textContent = MONTHLY_THEMES[m];
+  document.getElementById('dev-verse').textContent    = `"${scripture.verse}"`;
+  document.getElementById('dev-verse-cite').textContent = `— ${scripture.ref}`;
+  document.getElementById('dev-reflection').innerHTML = reflection.map(p=>`<p>${p}</p>`).join('');
+  document.getElementById('dev-prayer').textContent   = prayer;
+  document.getElementById('dev-key').textContent      = keyThought;
+  document.getElementById('nav-day-count').textContent= `Day ${dy} of ${daysInYear(YEAR)}`;
+
+  // Today widget
+  document.getElementById('tw-day').textContent   = d;
+  document.getElementById('tw-month').textContent = `${MONTH_NAMES[m]} ${YEAR}`;
+
+  // VOTD
+  document.getElementById('votd-text').textContent = `"${votd.text}"`;
+  document.getElementById('votd-ref').textContent  = `— ${votd.ref}`;
+}
+
+// ══════════════════════════════════════════════════════════════
+//  RENDER CALENDAR
+// ══════════════════════════════════════════════════════════════
+function renderCalendar(){
+  const firstDay = new Date(YEAR, calViewMonth, 1).getDay();
+  const totalDays = new Date(YEAR, calViewMonth+1, 0).getDate();
+
+  document.getElementById('cal-title').textContent = `${MONTH_NAMES[calViewMonth]} ${YEAR}`;
+  document.getElementById('cal-subtitle').textContent = MONTHLY_THEMES[calViewMonth].split('—')[0].trim();
+
+  const grid = document.getElementById('cal-grid');
+  let html = DOW.map(d=>`<div class="cal-dow">${d}</div>`).join('');
+
+  // Empty cells
+  for(let i=0;i<firstDay;i++) html+=`<div class="cal-day empty"></div>`;
+
+  const today = new Date();
+  const isCurrentMonth = today.getFullYear()===YEAR && today.getMonth()===calViewMonth;
+
+  for(let day=1;day<=totalDays;day++){
+    const isToday     = isCurrentMonth && today.getDate()===day;
+    const isSelected  = currentDate.getMonth()===calViewMonth && currentDate.getDate()===day;
+    const isSunday    = new Date(YEAR, calViewMonth, day).getDay()===0;
+    const isSpecial   = SPECIAL_DAYS[`${calViewMonth}-${day}`];
+    let cls = 'cal-day';
+    if(isToday)    cls+=' today';
+    if(isSelected) cls+=' selected';
+    if(isSunday)   cls+=' sunday';
+    if(isSpecial)  cls+=' has-special';
+    html+=`<div class="${cls}" onclick="selectDay(${calViewMonth},${day})">${day}</div>`;
+  }
+  grid.innerHTML = html;
+
+  // Month jump buttons
+  const mj = document.getElementById('month-jump');
+  mj.innerHTML = MONTH_NAMES.map((mn,i)=>
+    `<button class="month-btn${i===calViewMonth?' active':''}" onclick="jumpToMonth(${i})">${mn.slice(0,3)}</button>`
+  ).join('');
+}
+
+// ══════════════════════════════════════════════════════════════
+//  INTERACTIONS
+// ══════════════════════════════════════════════════════════════
+function selectDay(month, day){
+  currentDate = new Date(YEAR, month, day);
+  renderDevotional();
+  renderCalendar();
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+function changeMonth(dir){
+  calViewMonth = Math.max(0, Math.min(11, calViewMonth + dir));
+  renderCalendar();
+}
+
+function jumpToMonth(m){
+  calViewMonth = m;
+  renderCalendar();
+}
+
+function navigateDay(dir){
+  const newDate = new Date(currentDate);
+  newDate.setDate(newDate.getDate() + dir);
+  if(newDate.getFullYear()===YEAR){
+    currentDate = newDate;
+    calViewMonth = currentDate.getMonth();
+    renderDevotional();
+    renderCalendar();
+    window.scrollTo({top:0, behavior:'smooth'});
+  }
+}
+
+// ══════════════════════════════════════════════════════════════
+//  INIT
+// ══════════════════════════════════════════════════════════════
+renderDevotional();
+renderCalendar();
+</script>
+</body>
+</html>
